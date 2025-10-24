@@ -10,7 +10,7 @@
 /* <header> */
 header {
 	height: 100vh;
-	background-image: url(./img/header.png);
+	background-image: url(./img/Rectangle.png);
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -147,19 +147,51 @@ main > .section-first > div {
 
 .images img {
 	width: 48%;
-	height: 450px;
+	height: 420px;
 	border-radius: 12px;
 	object-fit: cover;
 }
 
 .another-img {
-	padding-top: 50px;
+	padding-top: 100px;
+    width: calc(100% - 50px);
+    max-width: calc(100% - 50px);
+    margin: 0 auto;
 }
 
-.another-img img {
-	width: 100%;
-	border-radius: 8px;
-	object-fit: cover;
+.another-img video {
+    width: 100%;
+    height: calc(100% - 50px);
+    border-radius: 12px;
+    display: block;
+}
+
+@media (max-width: 1200px) {
+    .another-img {
+        padding-top: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .another-img {
+        padding-top: 60px;
+    }
+    
+    .images {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .images img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .another-img {
+        padding-top: 40px;
+    }
 }
 /* <2-section/> */
 
@@ -261,11 +293,12 @@ form {
 }
 
 .btn-black {
+	margin-top: 10px;
 	background-color: #000;
 	color: #fff;
 }
 
-.btn-white {
+.btn-black:hover {
 	background-color: #fff;
 	color: #000;
 }
@@ -276,8 +309,15 @@ form {
 .production {
 	background-color: #0d0d0d;
 	color: #e8e8e8;
-	padding: 100px 100px;
+	padding: 60px 100px;
 	position: relative;
+	overflow-x: auto;
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+.production::-webkit-scrollbar {
+	display: none;
 }
 
 .production h2 {
@@ -285,6 +325,7 @@ form {
 	letter-spacing: 1px;
 	margin-bottom: 60px;
 	color: #fff;
+	padding: 0;
 }
 
 .timeline {
@@ -292,14 +333,17 @@ form {
 	justify-content: space-between;
 	align-items: flex-start;
 	position: relative;
-	flex-wrap: wrap;
-	gap: 40px;
+	flex-wrap: nowrap;
+	gap: 30px;
+	min-width: max-content;
+	padding-bottom: 20px;
 }
 
+/* UZUN GORIZONTAL LINEA (ikkinchi koddan) */
 .timeline::before {
 	content: '';
 	position: absolute;
-	top: 30px;
+	top: 20px;
 	left: 0;
 	width: 100%;
 	height: 1px;
@@ -308,20 +352,25 @@ form {
 }
 
 .step {
-	flex: 1 1 22%;
+	flex: 0 0 300px;
 	text-align: left;
 	position: relative;
 	z-index: 1;
+	background: transparent;
+	border-radius: 0;
+	padding: 0;
+	min-height: auto;
 }
 
 .step .line {
 	position: absolute;
-	top: 30px;
+	top: 20px;
 	left: 0;
 	transform: none;
 	width: 1px;
-	height: 80px;
-	background-color: #333;
+	height: 60px;
+	background-color: #e8e8e8;
+	display: block;
 }
 
 .step .line::after {
@@ -351,8 +400,8 @@ form {
 .step h3 {
 	font-size: 16px;
 	font-weight: 600;
-	margin-top: 140px;
-	margin-bottom: 10px;
+	margin-top: 100px;
+	margin-bottom: 8px;
 	color: #fff;
 }
 
@@ -361,6 +410,7 @@ form {
 	line-height: 1.6;
 	color: #c7c7c7;
 }
+
 /* <5-section/> */
 
 /* <about-section> */
@@ -467,6 +517,23 @@ form {
 	margin: 0;
 }
 
+.about-button {
+	background-color: black;
+	color: white;
+	border: 2px solid black;
+	padding: 12px 30px;
+	font-size: 16px;
+	cursor: pointer;
+	border-radius: 4px;
+	margin-top: 20px;
+	transition: all 0.3s ease;
+}
+
+.about-button:hover {
+	background-color: white;
+	color: black;
+}
+
 /* </about-section> */
 
 /* <inst-section> */
@@ -482,6 +549,10 @@ form {
 .instagram {
 	padding: 80px 100px;
 	background-color: #fff;
+}
+
+.instagram a {
+	color: #393939;
 }
 
 .section-header-about {
@@ -774,7 +845,7 @@ form {
 	}
 
 	.another-img {
-		padding-top: 20px;
+		padding-top: 80px;
 	}
 }
 
@@ -859,109 +930,6 @@ form {
 	}
 }
 /* <responsive-4-section/> */
-
-/* <resposnive-5-section> */
-@media (max-width: 1215px) {
-	.production {
-		padding: 80px 100px;
-	}
-
-	.production h2 {
-		margin-bottom: 0;
-	}
-
-	.timeline {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 0px 40px;
-	}
-
-	.step {
-		flex: none;
-	}
-
-	.step .line {
-		display: none;
-	}
-
-	.timeline::before {
-		display: none;
-	}
-}
-
-@media (max-width: 1024px) {
-	.production {
-		padding: 80px 100px;
-	}
-
-	.production h2 {
-		margin-bottom: 0;
-	}
-
-	.timeline {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 0px 40px;
-	}
-
-	.step {
-		flex: none;
-	}
-
-	.step .line {
-		display: none;
-	}
-
-	.timeline::before {
-		display: none;
-	}
-}
-
-@media (max-width: 768px) {
-	.production {
-		padding: 80px 50px;
-	}
-
-	.production h2 {
-		font-size: 24px;
-		margin-bottom: 50px;
-		text-align: left;
-	}
-
-	.timeline {
-		display: flex !important;
-		flex-direction: column !important;
-		align-items: flex-start !important;
-		gap: 40px 0;
-	}
-
-	.timeline::before {
-		display: none;
-	}
-
-	.step {
-		flex: none;
-	}
-
-	.step .line {
-		display: none;
-	}
-
-	.step h3 {
-		margin-top: 0;
-	}
-}
-
-@media (max-width: 480px) {
-	.production {
-		padding: 60px 20px;
-	}
-
-	.production h2 {
-		font-size: 22px;
-	}
-}
-/* <resposnive-5-section/> */
 
 /* <responsive-about-section> */
 @media (max-width: 1024px) {
@@ -1422,8 +1390,7 @@ form {
 	}
 
 	.hamburgerrr-icons {
-		padding-top: 40px;
-		padding-left: 10px;
+		padding-left: 20px;
 		display: flex;
 		gap: 20px;
 	}
@@ -1532,9 +1499,9 @@ form {
 			gap: 30px;
 		}
 	}
+	
 
-
-#menu {
+.menu {
     display: block;
     width: 30px;
     height: 30px;
@@ -1543,4 +1510,26 @@ form {
     top: 20px;
     right: 20px;
     z-index: 1000;
+}
+
+/* Add hover effect for images in sections, excluding logos and vector images */
+section img:not([src*="logo"]):not([src*="Vector"]):not([src*="Group"]),
+section img[src*="Vector (1).png"] {
+    transition: transform 0.3s ease;
+}
+
+section img:not([src*="logo"]):not([src*="Vector"]):not([src*="Group"]):hover,
+section img[src*="Vector (1).png"]:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* Apply hover effect only to swiper images, excluding video */
+.swiper-slide img {
+    transition: transform 0.3s ease;
+}
+
+.swiper-slide img:hover {
+    transform: scale(1.1);
+    cursor: pointer;
 }
